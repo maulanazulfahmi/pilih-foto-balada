@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BALADA SELECT — Tempered Glass Luxury</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- JSZip untuk Download ZIP File Asli Google Drive -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <!-- Supabase JS Client v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            bgPrimary: '#06090F',
+            bgSecondary: '#0E1522',
+            surface: '#162032',
+            accent: '#7699C7',
+            highlight: '#DCE6F4',
+            success: '#36B37E',
+            warning: '#E9AD52',
+            danger: '#E05D5D',
+            textMain: '#F5F7FA',
+            textMuted: '#A0ACBC',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root { color-scheme: dark; }
+    html, body {
+      min-height: 100vh;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #06090F;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% 10%, rgba(120, 158, 214, 0.16), transparent 60%),
+        radial-gradient(ellipse 65% 45% at 85% 20%, rgba(212, 184, 134, 0.09), transparent 55%),
+        radial-gradient(ellipse 70% 50% at 50% 90%, rgba(76, 108, 158, 0.13), transparent 60%);
+      background-attachment: fixed;
+      color: #F5F7FA;
+      font-family: 'Inter', sans-serif;
+    }
+    /* Tema Tempered Glass Luxury */
+    .glass {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.07) 0%, rgba(17, 24, 39, 0.52) 100%);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+    }
+    .glass:hover {
+      border-color: rgba(220, 230, 244, 0.25);
+    }
+    button, a {
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #06090F; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(118, 153, 199, 0.55); }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col selection:bg-accent/30 selection:text-highlight">
+
+  <!-- ==================== 1. LANDING VIEW ==================== -->
+  <div id="landingView" class="flex-1 flex flex-col">
+    <header class="sticky top-0 z-40 glass border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-white/5 border border-accent/40 flex items-center justify-center text-accent shadow-lg">
+            <i data-lucide="aperture" class="w-5 h-5"></i>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-sm font-semibold tracking-[0.14em] text-textMain">BALADA SELECT</span>
+            <span class="block text-[10px] tracking-[0.18em] text-textMuted uppercase">Balada Media</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="openClientTokenModal()" class="px-4 py-2 rounded-xl bg-white/5 border border-white/15 text-xs font-medium text-highlight hover:border-accent/50">
+            Akses Klien
+          </button>
+          <button type="button" onclick="openLoginModal()" class="px-4 py-2 rounded-xl bg-accent text-bgPrimary text-xs font-semibold hover:bg-highlight flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            Login Tim
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24 flex flex-col items-center text-center justify-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass text-[11px] text-highlight mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-success animate-pulse"></span>
+        Tempered Glass Luxury &bull; Real-Time Supabase &amp; Google Drive
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-textMain max-w-3xl leading-[1.12]">
+        Seleksi Foto Klien <span class="text-transparent bg-clip-text bg-gradient-to-r from-highlight via-accent to-amber-200">Lebih Cepat, Aman &amp; Mewah</span>
+      </h1>
+
+      <p class="mt-5 text-sm sm:text-base text-textMuted max-w-2xl leading-relaxed">
+        Platform kurasi foto privat milik <strong class="text-textMain">Balada Media</strong>. Klien cukup membuka link tanpa login, memilih foto favorit, menambahkan catatan editing per foto, dan langsung mengirimnya otomatis ke WhatsApp &amp; Dashboard Admin secara real-time.
+      </p>
+
+      <div class="mt-9 flex flex-col sm:flex-row items-center gap-3.5 w-full sm:w-auto">
+        <button type="button" onclick="openLoginModal()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-accent text-bgPrimary text-sm font-semibold hover:bg-highlight shadow-lg shadow-accent/20 flex items-center justify-center gap-2">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          Masuk Dashboard Admin
+        </button>
+        <button type="button" onclick="openClientTokenModal()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl glass text-sm font-medium text-highlight hover:border-accent/50 flex items-center justify-center gap-2">
+          <i data-lucide="images" class="w-4 h-4"></i>
+          Buka Galeri Klien
+        </button>
+      </div>
+
+      <div class="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-4 w-full text-left">
+        <div class="glass rounded-2xl p-5 space-y-2">
+          <div class="w-9 h-9 rounded-lg bg-accent/15 text-accent flex items-center justify-center">
+            <i data-lucide="zap" class="w-4 h-4"></i>
+          </div>
+          <h3 class="text-sm font-semibold text-textMain">Real-Time Lintas Perangkat</h3>
+          <p class="text-xs text-textMuted leading-relaxed">Status proyek berubah otomatis dari <span class="text-warning">PENDING</span> menjadi <span class="text-success">SUDAH DIPILIH</span> via Supabase.</p>
+        </div>
+        <div class="glass rounded-2xl p-5 space-y-2">
+          <div class="w-9 h-9 rounded-lg bg-success/15 text-success flex items-center justify-center">
+            <i data-lucide="message-square-plus" class="w-4 h-4"></i>
+          </div>
+          <h3 class="text-sm font-semibold text-textMain">Catatan Editing per Foto</h3>
+          <p class="text-xs text-textMuted leading-relaxed">Klien dapat menulis permintaan khusus di setiap foto yang otomatis masuk ke WA Admin &amp; file ZIP.</p>
+        </div>
+        <div class="glass rounded-2xl p-5 space-y-2">
+          <div class="w-9 h-9 rounded-lg bg-warning/15 text-warning flex items-center justify-center">
+            <i data-lucide="archive" class="w-4 h-4"></i>
+          </div>
+          <h3 class="text-sm font-semibold text-textMain">Download ZIP File Asli</h3>
+          <p class="text-xs text-textMuted leading-relaxed">Admin &amp; editor tinggal 1 klik untuk membungkus file original Google Drive menjadi 1 file <code class="text-highlight">.zip</code>.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="py-6 text-center text-[11px] text-textMuted border-t border-white/5">
+      &copy; 2026 <span class="text-textMain font-medium">Balada Media</span> &bull; WhatsApp Admin: 085373863898
+    </footer>
+  </div>
+
+  <!-- ==================== 2. ADMIN DASHBOARD VIEW ==================== -->
+  <div id="adminView" class="hidden flex-1 flex flex-col">
+    <header class="sticky top-0 z-40 glass border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-accent/15 border border-accent/40 flex items-center justify-center text-accent">
+            <i data-lucide="aperture" class="w-5 h-5"></i>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-sm font-semibold tracking-[0.12em]">BALADA SELECT</span>
+            <span class="block text-[10px] text-success flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-success"></span> Admin: Balada Media &bull; Supabase Online
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="openNewProjectModal()" class="px-3.5 py-2 rounded-xl bg-accent text-bgPrimary text-xs font-semibold hover:bg-highlight flex items-center gap-1.5">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Proyek Baru</span>
+          </button>
+          <button type="button" onclick="logoutAdmin()" class="px-3 py-2 rounded-xl glass text-xs text-textMuted hover:text-textMain flex items-center gap-1.5">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Keluar</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+      <!-- Banner Notifikasi Real-Time -->
+      <div id="realtimeBanner" class="hidden glass rounded-2xl p-4 border border-success/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-success/20 text-success flex items-center justify-center shrink-0">
+            <i data-lucide="bell-ring" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p id="realtimeBannerTitle" class="text-sm font-semibold text-textMain">Klien selesai memilih foto!</p>
+            <p id="realtimeBannerSub" class="text-xs text-textMuted">Daftar foto &amp; catatan editing siap diunduh sebagai ZIP.</p>
+          </div>
+        </div>
+        <button type="button" id="realtimeBannerBtn" class="px-4 py-2 rounded-xl bg-success text-bgPrimary text-xs font-semibold hover:opacity-90 shrink-0">
+          Download ZIP Asli
+        </button>
+      </div>
+
+      <!-- Ringkasan Statistik -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass rounded-2xl p-5">
+          <p class="text-xs text-textMuted mb-1">Total Proyek</p>
+          <p id="statTotal" class="text-2xl font-semibold text-textMain">0</p>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <p class="text-xs text-textMuted mb-1">Menunggu Pilihan</p>
+          <p id="statPending" class="text-2xl font-semibold text-warning">0</p>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <p class="text-xs text-textMuted mb-1">Sudah Dipilih</p>
+          <p id="statSelected" class="text-2xl font-semibold text-success">0</p>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <p class="text-xs text-textMuted mb-1">Koneksi Drive API</p>
+          <p class="text-sm font-semibold text-highlight mt-1.5 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-success"></span> Aktif
+          </p>
+        </div>
+      </div>
+
+      <!-- Tabel Proyek -->
+      <div class="glass rounded-2xl overflow-hidden">
+        <div class="p-5 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-semibold text-textMain">Daftar Proyek Klien</h2>
+            <p class="text-xs text-textMuted">Gunakan tombol <strong class="text-success">Kirim WA</strong> untuk mengirim link privat, atau <strong class="text-accent">ZIP Asli</strong> untuk mengunduh pilihan klien.</p>
+          </div>
+          <button type="button" onclick="fetchProjectsFromSupabase(true)" class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-highlight hover:border-accent flex items-center gap-1.5 self-start sm:self-auto">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            Segarkan Data
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-white/5 text-textMuted uppercase tracking-wider text-[10px]">
+              <tr>
+                <th class="px-5 py-3.5 font-medium">Proyek</th>
+                <th class="px-5 py-3.5 font-medium">Klien</th>
+                <th class="px-5 py-3.5 font-medium">Pilihan</th>
+                <th class="px-5 py-3.5 font-medium">Status</th>
+                <th class="px-5 py-3.5 font-medium text-right">Aksi Cepat</th>
+              </tr>
+            </thead>
+            <tbody id="adminProjectsBody" class="divide-y divide-white/5"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== 3. CLIENT GALLERY VIEW (TERKUNCI TANPA BERANDA) ==================== -->
+  <div id="clientView" class="hidden flex-1 flex flex-col pb-28">
+    <header class="sticky top-0 z-40 glass border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-white/5 border border-accent/40 flex items-center justify-center text-accent shrink-0">
+            <i data-lucide="aperture" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <p id="clientProjectTitle" class="text-sm font-semibold text-textMain truncate">Galeri Klien</p>
+            <p id="clientProjectMeta" class="text-[11px] text-textMuted truncate"></p>
+          </div>
+        </div>
+        <span id="clientStatusPill" class="px-3 py-1 rounded-full text-[11px] font-medium bg-accent/15 text-highlight border border-accent/30 shrink-0">
+          Seleksi Aktif
+        </span>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+      <div class="glass rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs text-accent font-medium mb-1">Galeri Privat &bull; Pilih &amp; Tambah Catatan Editing</p>
+          <h2 id="clientHeroHeading" class="text-lg sm:text-xl font-semibold text-textMain">Pilih foto terbaik Anda</h2>
+          <p class="text-xs text-textMuted mt-0.5">Klik foto untuk melihat layar penuh, klik tombol <strong class="text-highlight">Catatan</strong> untuk pesan editing khusus.</p>
+        </div>
+        <div class="px-4 py-2.5 rounded-xl bg-black/30 border border-white/10 text-center shrink-0">
+          <p class="text-[10px] uppercase tracking-wider text-textMuted">Dipilih</p>
+          <p class="text-lg font-semibold text-highlight"><span id="clientSelectedCount">0</span> / <span id="clientLimitCount">10</span></p>
+        </div>
+      </div>
+
+      <div id="clientGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+    </main>
+
+    <!-- Sticky Bottom Bar Klien -->
+    <div class="fixed bottom-0 left-0 right-0 z-40 glass border-t border-accent/25 px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="text-xs text-textMain font-medium w-full sm:w-auto flex items-center justify-between sm:justify-start gap-2">
+          <span><strong id="barSelectedCount" class="text-highlight">0</strong> foto dipilih</span>
+          <span class="text-textMuted hidden sm:inline">&bull;</span>
+          <span class="text-[11px] text-success">Tersimpan otomatis</span>
+        </div>
+        <div class="flex items-center gap-2.5 w-full sm:w-auto">
+          <button type="button" onclick="notifyAdminWhatsApp()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-medium text-highlight hover:border-success/60 flex items-center justify-center gap-1.5">
+            <i data-lucide="message-circle" class="w-4 h-4 text-success"></i>
+            Kabari WA Admin
+          </button>
+          <button type="button" onclick="submitClientSelection()" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-success text-bgPrimary text-xs font-semibold hover:opacity-90 flex items-center justify-center gap-1.5">
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            Kirim Seleksi Final
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LOGIN TIM ==================== -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass w-full max-w-sm rounded-2xl p-6 relative">
+      <button type="button" onclick="closeModal('loginModal')" class="absolute top-4 right-4 p-1.5 rounded-lg text-textMuted hover:text-textMain">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 class="text-lg font-semibold text-textMain mb-1">Login Tim Balada Media</h3>
+      <p class="text-xs text-textMuted mb-5">Masukkan Nama &amp; Kode Sandi Admin untuk masuk.</p>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs text-textMuted mb-1.5">Nama Admin</label>
+          <input id="loginName" type="text" required placeholder="Balada Media" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm text-textMain focus:outline-none focus:border-accent" />
+        </div>
+        <div>
+          <label class="block text-xs text-textMuted mb-1.5">Kode Sandi</label>
+          <input id="loginPass" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm text-textMain focus:outline-none focus:border-accent" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-accent text-bgPrimary text-xs font-semibold hover:bg-highlight">
+          Masuk Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: TOKEN KLIEN ==================== -->
+  <div id="clientTokenModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass w-full max-w-sm rounded-2xl p-6 relative">
+      <button type="button" onclick="closeModal('clientTokenModal')" class="absolute top-4 right-4 p-1.5 rounded-lg text-textMuted hover:text-textMain">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 class="text-lg font-semibold text-textMain mb-1">Akses Galeri Klien</h3>
+      <p class="text-xs text-textMuted mb-5">Masukkan token proyek dari pesan WhatsApp admin Anda.</p>
+      <form onsubmit="handleClientTokenSubmit(event)" class="space-y-4">
+        <input id="clientTokenInput" type="text" required placeholder="Contoh: rina-dimas-001" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm font-mono text-highlight focus:outline-none focus:border-accent" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-accent text-bgPrimary text-xs font-semibold hover:bg-highlight">
+          Buka Galeri Foto
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PROYEK BARU ==================== -->
+  <div id="newProjectModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass w-full max-w-lg rounded-2xl p-6 relative">
+      <button type="button" onclick="closeModal('newProjectModal')" class="absolute top-4 right-4 p-1.5 rounded-lg text-textMuted hover:text-textMain">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 class="text-lg font-semibold text-textMain mb-1">Buat Proyek Baru</h3>
+      <p class="text-xs text-textMuted mb-5">Tempel link folder Google Drive agar foto langsung muncul di galeri klien.</p>
+      <form onsubmit="handleCreateProject(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs text-textMuted mb-1">Nama Klien</label>
+            <input id="npClient" type="text" required placeholder="Nadia & Rizky" class="w-full px-3.5 py-2 rounded-xl bg-black/40 border border-white/15 text-sm text-textMain focus:outline-none focus:border-accent" />
+          </div>
+          <div>
+            <label class="block text-xs text-textMuted mb-1">No. WA Klien</label>
+            <input id="npPhone" type="text" placeholder="081234567890" class="w-full px-3.5 py-2 rounded-xl bg-black/40 border border-white/15 text-sm text-textMain focus:outline-none focus:border-accent" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs text-textMuted mb-1">Judul Sesi</label>
+            <input id="npTitle" type="text" required placeholder="Wedding Reception" class="w-full px-3.5 py-2 rounded-xl bg-black/40 border border-white/15 text-sm text-textMain focus:outline-none focus:border-accent" />
+          </div>
+          <div>
+            <label class="block text-xs text-textMuted mb-1">Kuota Pilihan Foto</label>
+            <input id="npLimit" type="number" min="1" value="10" class="w-full px-3.5 py-2 rounded-xl bg-black/40 border border-white/15 text-sm text-textMain focus:outline-none focus:border-accent" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-textMuted mb-1">Link / Folder ID Google Drive</label>
+          <input id="npDrive" type="text" placeholder="https://drive.google.com/drive/folders/..." class="w-full px-3.5 py-2 rounded-xl bg-black/40 border border-white/15 text-sm text-textMain focus:outline-none focus:border-accent" />
+        </div>
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button type="button" onclick="closeModal('newProjectModal')" class="px-4 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-textMain">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-accent text-bgPrimary text-xs font-semibold hover:bg-highlight">Simpan Proyek</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== LIGHTBOX PREVIEW ==================== -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-[100] bg-black/95 backdrop-blur-md flex flex-col">
+    <div class="h-16 px-4 sm:px-6 flex items-center justify-between border-b border-white/10">
+      <p id="lbFilename" class="text-sm font-mono text-textMain truncate"></p>
+      <div class="flex items-center gap-2">
+        <button type="button" id="lbNoteBtn" onclick="promptPhotoNoteFromLb()" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs text-highlight hover:border-accent">Catatan</button>
+        <button type="button" id="lbSelectBtn" onclick="toggleSelectFromLb()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-accent text-bgPrimary">Pilih</button>
+        <button type="button" onclick="closeLightbox()" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-textMain"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+    </div>
+    <div class="flex-1 relative flex items-center justify-center p-4 overflow-hidden">
+      <button type="button" onclick="navigateLightbox(-1)" class="absolute left-3 sm:left-6 p-3 rounded-full glass text-textMain hover:border-accent"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+      <img id="lbImage" src="" alt="Preview" class="max-h-full max-w-full rounded-xl object-contain shadow-2xl border border-white/10" />
+      <button type="button" onclick="navigateLightbox(1)" class="absolute right-3 sm:right-6 p-3 rounded-full glass text-textMain hover:border-accent"><i data-lucide="chevron-right" class="w-6 h-6"></i></button>
+    </div>
+    <div class="h-11 flex items-center justify-center text-xs text-textMuted border-t border-white/10">
+      <span id="lbCounter">1 / 1</span>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="hidden fixed top-20 right-5 z-[110] glass border border-accent/35 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 max-w-sm">
+    <i id="toastIcon" data-lucide="info" class="w-4 h-4 text-accent shrink-0"></i>
+    <p id="toastMessage" class="text-xs text-textMain"></p>
+  </div>
+
+  <!-- ==================== SCRIPT UTAMA ==================== -->
+  <script>
+    const TEAM_CREDENTIALS = { name: 'Balada Media', pass: 'Nagabonar123' };
+    const ADMIN_WA_NUMBER = '6285373863898';
+    const GDRIVE_API_KEY = 'AIzaSyAr_PVlVa3QjC5yYYkjDkLXdxbGrEa5L7Y';
+    const SUPABASE_URL = 'https://jtjmnuldyvqbbnclbbgz.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_g5up7Fbu7gx_1RpQB4hexg_TnmSg0tX';
+    const STORAGE_KEY = 'balada_select_projects_v2';
+
+    const supabaseClient = (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY)
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    let projects = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || [
+      {
+        id: 'BM-2026-001',
+        token: 'rina-dimas-001',
+        title: 'Wedding Rina & Dimas',
+        client: 'Rina & Dimas',
+        phone: '085373863898',
+        limit: 6,
+        selectedIds: ['BM_0401.CR3', 'BM_0408.CR3'],
+        photoNotes: { 'BM_0408.CR3': 'Cerahkan sedikit area wajah' },
+        status: 'PENDING',
+        driveFolderId: ''
+      }
+    ];
+
+    let activeClientProject = null;
+    let currentGalleryFiles = [];
+    let lbIndex = 0;
+    let adminPollTimer = null;
+
+    function saveProjects() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+    }
+
+    function extractDriveFolderId(input) {
+      const s = (input || '').trim();
+      const m1 = s.match(/\/folders\/([a-zA-Z0-9_-]+)/);
+      if (m1) return m1[1];
+      const m2 = s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (m2) return m2[1];
+      return /^[a-zA-Z0-9_-]{10,}$/.test(s) ? s : '';
+    }
+
+    function getPhotoNotes(p) {
+      if (!p.photoNotes || typeof p.photoNotes !== 'object') p.photoNotes = {};
+      return p.photoNotes;
+    }
+
+    function formatSelectionWithNotes(p) {
+      const notes = getPhotoNotes(p);
+      return (p.selectedIds || []).map((name, i) =>
+        notes[name] ? `${i + 1}. ${name}\n   Catatan: ${notes[name]}` : `${i + 1}. ${name}`
+      ).join('\n');
+    }
+
+    // ==================== SUPABASE REAL-TIME ====================
+    async function syncProjectToSupabase(p) {
+      if (!supabaseClient) return;
+      try {
+        const { error } = await supabaseClient.from('balada_projects').upsert({
+          token: p.token,
+          title: p.title,
+          client: p.client,
+          phone: p.phone || '',
+          selection_limit: p.limit || 10,
+          selected_ids: p.selectedIds || [],
+          status: p.status || 'PENDING',
+          drive_folder_id: p.driveFolderId || '',
+          updated_at: new Date().toISOString()
+        }, { onConflict: 'token' });
+        if (error) {
+          console.warn('Supabase upsert error:', error.message);
+          showToast(`Sync Supabase: ${error.message}`, 'warning');
+        }
+      } catch (e) {
+        console.warn('Supabase sync info:', e);
+      }
+    }
+
+    async function fetchProjectsFromSupabase(notify = false) {
+      if (!supabaseClient) return;
+      try {
+        const { data, error } = await supabaseClient
+          .from('balada_projects')
+          .select('*')
+          .order('updated_at', { ascending: false });
+        if (error) {
+          if (notify) showToast(`Gagal ambil data: ${error.message}`, 'warning');
+          return;
+        }
+        if (Array.isArray(data)) {
+          data.forEach(row => {
+            const existing = projects.find(p => p.token === row.token);
+            const mapped = {
+              id: existing?.id || `BM-${String(row.token || '').slice(0, 6).toUpperCase()}`,
+              token: row.token,
+              title: row.title,
+              client: row.client,
+              phone: row.phone || '',
+              limit: row.selection_limit || 10,
+              selectedIds: Array.isArray(row.selected_ids) ? row.selected_ids : [],
+              photoNotes: existing?.photoNotes || {},
+              status: row.status || 'PENDING',
+              driveFolderId: row.drive_folder_id || ''
+            };
+            if (existing) Object.assign(existing, mapped);
+            else projects.unshift(mapped);
+
+            if (activeClientProject && activeClientProject.token === mapped.token) {
+              Object.assign(activeClientProject, mapped);
+            }
+          });
+          saveProjects();
+          if (!document.getElementById('adminView').classList.contains('hidden')) {
+            renderAdminTable();
+          }
+          if (notify) showToast('Data proyek berhasil disinkronkan dari Supabase.', 'success');
+        }
+      } catch (e) {}
+    }
+
+    function applyRealtimeRow(row) {
+      if (!row || !row.token) return;
+      let target = projects.find(p => p.token === row.token);
+      const wasDone = target?.status === 'SUDAH DIPILIH';
+      if (!target) {
+        target = {
+          id: `BM-${String(row.token).slice(0, 6).toUpperCase()}`,
+          token: row.token,
+          photoNotes: {}
+        };
+        projects.unshift(target);
+      }
+      target.title = row.title;
+      target.client = row.client;
+      target.phone = row.phone || '';
+      target.limit = row.selection_limit || 10;
+      target.selectedIds = Array.isArray(row.selected_ids) ? row.selected_ids : [];
+      target.status = row.status || 'PENDING';
+      target.driveFolderId = row.drive_folder_id || '';
+      saveProjects();
+      renderAdminTable();
+
+      if (target.status === 'SUDAH DIPILIH' && !wasDone) {
+        const banner = document.getElementById('realtimeBanner');
+        document.getElementById('realtimeBannerTitle').textContent = `${target.client} selesai memilih ${target.selectedIds.length} foto!`;
+        document.getElementById('realtimeBannerSub').textContent = `Proyek: ${target.title} — Siap diunduh sebagai ZIP file asli.`;
+        document.getElementById('realtimeBannerBtn').onclick = () => downloadSelectedZip(target);
+        banner.classList.remove('hidden');
+        showToast(`Notifikasi baru: ${target.client} selesai memilih foto!`, 'success');
+      }
+    }
+
+    function subscribeRealtime() {
+      if (!supabaseClient) return;
+      supabaseClient
+        .channel('balada-live')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'balada_projects' }, (payload) => {
+          applyRealtimeRow(payload.new);
+        })
+        .subscribe();
+    }
+
+    function startAdminPolling() {
+      stopAdminPolling();
+      adminPollTimer = setInterval(() => {
+        if (!document.getElementById('adminView').classList.contains('hidden')) {
+          fetchProjectsFromSupabase(false);
+        }
+      }, 3000);
+    }
+
+    function stopAdminPolling() {
+      if (adminPollTimer) {
+        clearInterval(adminPollTimer);
+        adminPollTimer = null;
+      }
+    }
+
+    // ==================== NAVIGASI VIEW ====================
+    function switchView(view) {
+      document.getElementById('landingView').classList.toggle('hidden', view !== 'landing');
+      document.getElementById('adminView').classList.toggle('hidden', view !== 'admin');
+      document.getElementById('clientView').classList.toggle('hidden', view !== 'client');
+      if (view === 'admin') {
+        renderAdminTable();
+        fetchProjectsFromSupabase(false);
+        startAdminPolling();
+      } else {
+        stopAdminPolling();
+      }
+      lucide.createIcons();
+    }
+
+    function openLoginModal() { document.getElementById('loginModal').classList.remove('hidden'); }
+    function openClientTokenModal() { document.getElementById('clientTokenModal').classList.remove('hidden'); }
+    function openNewProjectModal() { document.getElementById('newProjectModal').classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const name = document.getElementById('loginName').value.trim();
+      const pass = document.getElementById('loginPass').value;
+      if (name === TEAM_CREDENTIALS.name && pass === TEAM_CREDENTIALS.pass) {
+        closeModal('loginModal');
+        switchView('admin');
+        showToast('Selamat datang, Balada Media!', 'success');
+      } else {
+        showToast('Nama atau Kode Sandi salah!', 'warning');
+      }
+    }
+
+    function logoutAdmin() {
+      switchView('landing');
+    }
+
+    // ==================== ADMIN FUNCTIONS ====================
+    function renderAdminTable() {
+      document.getElementById('statTotal').textContent = projects.length;
+      document.getElementById('statPending').textContent = projects.filter(p => p.status !== 'SUDAH DIPILIH').length;
+      document.getElementById('statSelected').textContent = projects.filter(p => p.status === 'SUDAH DIPILIH').length;
+
+      document.getElementById('adminProjectsBody').innerHTML = projects.map((p, idx) => {
+        const isDone = p.status === 'SUDAH DIPILIH';
+        return `
+          <tr class="hover:bg-white/[0.03] transition-colors">
+            <td class="px-5 py-4">
+              <p class="font-medium text-textMain">${p.title}</p>
+              <p class="text-[11px] font-mono text-accent">${p.id} &bull; ${p.token}</p>
+            </td>
+            <td class="px-5 py-4 text-textMuted">${p.client}</td>
+            <td class="px-5 py-4">
+              <span class="font-semibold text-highlight">${(p.selectedIds || []).length}</span>
+              <span class="text-textMuted">/ ${p.limit}</span>
+            </td>
+            <td class="px-5 py-4">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-medium border ${isDone ? 'bg-success/15 text-success border-success/30' : 'bg-warning/15 text-warning border-warning/30'}">
+                ${isDone ? 'SUDAH DIPILIH' : 'PENDING'}
+              </span>
+            </td>
+            <td class="px-5 py-4 text-right whitespace-nowrap space-x-1.5">
+              <button type="button" onclick="openAdminWhatsApp(projects[${idx}])" class="px-2.5 py-1.5 rounded-lg bg-success/20 border border-success/40 text-success hover:bg-success/30 font-medium">
+                Kirim WA
+              </button>
+              <button type="button" onclick="downloadSelectedZip(projects[${idx}])" class="px-2.5 py-1.5 rounded-lg bg-accent/20 border border-accent/40 text-highlight hover:bg-accent/30 font-medium">
+                ZIP Asli
+              </button>
+              <button type="button" onclick="previewAsClient(projects[${idx}])" class="px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/15 text-textMuted hover:text-textMain">
+                Lihat
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    async function handleCreateProject(e) {
+      e.preventDefault();
+      const client = document.getElementById('npClient').value.trim();
+      const phone = document.getElementById('npPhone').value.trim();
+      const title = document.getElementById('npTitle').value.trim();
+      const limit = parseInt(document.getElementById('npLimit').value, 10) || 10;
+      const driveFolderId = extractDriveFolderId(document.getElementById('npDrive').value);
+      const slug = client.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-').slice(0, 12);
+      const num = String(projects.length + 1).padStart(3, '0');
+
+      const newProj = {
+        id: `BM-2026-${num}`,
+        token: `${slug}-${num}`,
+        title,
+        client,
+        phone,
+        limit,
+        selectedIds: [],
+        photoNotes: {},
+        status: 'PENDING',
+        driveFolderId
+      };
+      projects.unshift(newProj);
+      saveProjects();
+      await syncProjectToSupabase(newProj);
+      closeModal('newProjectModal');
+      renderAdminTable();
+      e.target.reset();
+      showToast(`Proyek ${newProj.id} berhasil dibuat!`, 'success');
+    }
+
+    function generateClientShareUrl(p) {
+      const payload = btoa(unescape(encodeURIComponent(JSON.stringify({
+        id: p.id, token: p.token, title: p.title, client: p.client, limit: p.limit, driveFolderId: p.driveFolderId || ''
+      }))));
+      return `${window.location.origin}${window.location.pathname}?token=${encodeURIComponent(p.token)}&p=${encodeURIComponent(payload)}#client`;
+    }
+
+    function openAdminWhatsApp(p) {
+      const link = generateClientShareUrl(p);
+      const raw = (p.phone || ADMIN_WA_NUMBER).replace(/\D/g, '');
+      const waPhone = raw.startsWith('0') ? '62' + raw.slice(1) : raw;
+      const text = encodeURIComponent(
+        `Halo Kak ${p.client}, galeri foto sesi *${p.title}* (${p.id}) sudah siap!\n\nSilakan buka link privat berikut untuk memilih maksimal *${p.limit} foto*:\n${link}`
+      );
+      window.open(`https://wa.me/${waPhone}?text=${text}`, '_blank', 'noopener');
+    }
+
+    function previewAsClient(p) {
+      activeClientProject = p;
+      openClientGallery(p);
+    }
+
+    async function handleClientTokenSubmit(e) {
+      e.preventDefault();
+      const token = document.getElementById('clientTokenInput').value.trim().toLowerCase();
+      await fetchProjectsFromSupabase(false);
+      const found = projects.find(p => p.token.toLowerCase() === token);
+      if (!found) {
+        showToast('Token proyek tidak ditemukan.', 'warning');
+        return;
+      }
+      closeModal('clientTokenModal');
+      activeClientProject = found;
+      openClientGallery(found);
+    }
+
+    async function openClientGallery(p) {
+      switchView('client');
+      document.getElementById('clientProjectTitle').textContent = p.title;
+      document.getElementById('clientProjectMeta').textContent = `${p.client} • Kuota ${p.limit} foto`;
+      document.getElementById('clientHeroHeading').textContent = `Hai ${p.client}, pilih foto favorit Anda`;
+      document.getElementById('clientLimitCount').textContent = p.limit;
+
+      currentGalleryFiles = [];
+      if (p.driveFolderId && GDRIVE_API_KEY) {
+        try {
+          const res = await fetch(`https://www.googleapis.com/drive/v3/files?q='${encodeURIComponent(p.driveFolderId)}'+in+parents+and+mimeType+contains+'image/'&fields=files(id,name,thumbnailLink)&pageSize=120&key=${GDRIVE_API_KEY}`);
+          const data = await res.json();
+          if (Array.isArray(data.files) && data.files.length > 0) {
+            currentGalleryFiles = data.files.map(f => ({
+              id: f.id,
+              name: f.name,
+              url: (f.thumbnailLink || '').replace('=s220', '=s1000') || `https://drive.google.com/thumbnail?id=${f.id}&sz=w1000`
+            }));
+          }
+        } catch (err) {}
+      }
+
+      if (currentGalleryFiles.length === 0) {
+        currentGalleryFiles = [
+          { id: 'D1', name: 'BM_0401.CR3', url: 'https://placehold.co/900x675/151D2B/DCE6F4?text=BM_0401.CR3' },
+          { id: 'D2', name: 'BM_0408.CR3', url: 'https://placehold.co/900x675/1C2738/7699C7?text=BM_0408.CR3' },
+          { id: 'D3', name: 'BM_0415.CR3', url: 'https://placehold.co/900x675/0E1522/A0ACBC?text=BM_0415.CR3' },
+          { id: 'D4', name: 'BM_0422.CR3', url: 'https://placehold.co/900x675/162032/DCE6F4?text=BM_0422.CR3' },
+          { id: 'D5', name: 'BM_0430.CR3', url: 'https://placehold.co/900x675/151D2B/7699C7?text=BM_0430.CR3' },
+          { id: 'D6', name: 'BM_0439.CR3', url: 'https://placehold.co/900x675/1C2738/A0ACBC?text=BM_0439.CR3' },
+        ];
+      }
+      renderClientGallery();
+    }
+
+    function renderClientGallery() {
+      const p = activeClientProject;
+      if (!p) return;
+      const selected = p.selectedIds || [];
+      const notes = getPhotoNotes(p);
+      document.getElementById('clientSelectedCount').textContent = selected.length;
+      document.getElementById('barSelectedCount').textContent = selected.length;
+
+      document.getElementById('clientGalleryGrid').innerHTML = currentGalleryFiles.map((f, idx) => {
+        const isSel = selected.includes(f.name);
+        const note = notes[f.name] || '';
+        return `
+          <div class="glass rounded-2xl overflow-hidden transition-all ${isSel ? 'ring-2 ring-accent border-accent' : ''}">
+            <button type="button" onclick="openLightbox(${idx})" class="block w-full aspect-[4/3] overflow-hidden bg-black/40">
+              <img src="${f.url}" alt="${f.name}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+            </button>
+            <div class="p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-mono text-textMain truncate">${f.name}</span>
+                <button type="button" onclick="toggleClientSelect('${f.name.replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-lg text-[11px] font-semibold ${isSel ? 'bg-accent text-bgPrimary' : 'bg-white/5 border border-white/15 text-highlight'}">
+                  ${isSel ? '✓ Dipilih' : '+ Pilih'}
+                </button>
+              </div>
+              <button type="button" onclick="promptPhotoNote('${f.name.replace(/'/g, "\\'")}')" class="w-full text-left px-2.5 py-1.5 rounded-lg bg-black/30 border border-white/10 text-[11px] ${note ? 'text-warning border-warning/30' : 'text-textMuted'} truncate">
+                ${note ? `📝 ${note}` : '+ Tambah catatan editing...'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleClientSelect(fileName) {
+      if (!activeClientProject) return;
+      const list = activeClientProject.selectedIds || (activeClientProject.selectedIds = []);
+      const idx = list.indexOf(fileName);
+      if (idx > -1) list.splice(idx, 1);
+      else {
+        if (list.length >= activeClientProject.limit) {
+          showToast(`Kuota maksimal ${activeClientProject.limit} foto sudah penuh.`, 'warning');
+          return;
+        }
+        list.push(fileName);
+      }
+      saveProjects();
+      renderClientGallery();
+    }
+
+    function promptPhotoNote(fileName) {
+      if (!activeClientProject) return;
+      const notes = getPhotoNotes(activeClientProject);
+      const val = window.prompt(`Catatan editing untuk ${fileName}:`, notes[fileName] || '');
+      if (val === null) return;
+      if (val.trim()) notes[fileName] = val.trim();
+      else delete notes[fileName];
+      saveProjects();
+      renderClientGallery();
+      showToast('Catatan editing disimpan!', 'success');
+    }
+
+    function notifyAdminWhatsApp(p = activeClientProject) {
+      if (!p || !(p.selectedIds || []).length) {
+        showToast('Pilih minimal 1 foto terlebih dahulu.', 'warning');
+        return;
+      }
+      const text = encodeURIComponent(
+        `Halo Admin Balada Media,\n\nSaya *${p.client}* telah selesai memilih *${p.selectedIds.length} foto* untuk proyek *${p.title}* (${p.id}).\n\n*Daftar Foto & Catatan Editing:*\n${formatSelectionWithNotes(p)}\n\nMohon segera diproses. Terima kasih!`
+      );
+      window.open(`https://wa.me/${ADMIN_WA_NUMBER}?text=${text}`, '_blank', 'noopener');
+    }
+
+    async function submitClientSelection() {
+      if (!activeClientProject || !(activeClientProject.selectedIds || []).length) {
+        showToast('Pilih minimal 1 foto sebelum mengirim.', 'warning');
+        return;
+      }
+      activeClientProject.status = 'SUDAH DIPILIH';
+      saveProjects();
+      await syncProjectToSupabase(activeClientProject);
+      document.getElementById('clientStatusPill').textContent = 'Sudah Dikirim';
+      document.getElementById('clientStatusPill').className = 'px-3 py-1 rounded-full text-[11px] font-medium bg-success/15 text-success border border-success/30 shrink-0';
+      showToast('Seleksi terkirim! Membuka WhatsApp Admin...', 'success');
+      setTimeout(() => notifyAdminWhatsApp(activeClientProject), 400);
+    }
+
+    // ==================== DOWNLOAD ZIP FILE ASLI ====================
+    async function downloadSelectedZip(p) {
+      const selected = p.selectedIds || [];
+      if (!selected.length) {
+        showToast('Belum ada foto yang dipilih.', 'warning');
+        return;
+      }
+      showToast(`Menyiapkan ZIP (${selected.length} foto)...`, 'info');
+      const zip = new JSZip();
+      let count = 0;
+      const notes = getPhotoNotes(p);
+      const lines = [];
+
+      let fileMap = {};
+      if (p.driveFolderId && GDRIVE_API_KEY) {
+        try {
+          const r = await fetch(`https://www.googleapis.com/drive/v3/files?q='${encodeURIComponent(p.driveFolderId)}'+in+parents+and+trashed=false&fields=files(id,name)&pageSize=200&key=${GDRIVE_API_KEY}`);
+          const d = await r.json();
+          if (Array.isArray(d.files)) d.files.forEach(f => fileMap[f.name.trim().toLowerCase()] = f.id);
+        } catch (e) {}
+      }
+
+      for (const name of selected) {
+        const fid = fileMap[name.trim().toLowerCase()];
+        const noteStr = notes[name] ? `\n   Catatan: ${notes[name]}` : '';
+        if (fid) {
+          lines.push(`${name} => https://drive.google.com/uc?export=download&id=${fid}${noteStr}`);
+          try {
+            const mr = await fetch(`https://www.googleapis.com/drive/v3/files/${fid}?alt=media&key=${GDRIVE_API_KEY}`);
+            if (mr.ok) { zip.file(name, await mr.blob()); count++; }
+          } catch (e) {}
+        } else {
+          lines.push(`${name}${noteStr}`);
+        }
+      }
+
+      zip.file('DAFTAR_PILIHAN_DAN_CATATAN.txt', `Proyek: ${p.title} (${p.id})\nKlien: ${p.client}\nTotal: ${selected.length} foto\n\n` + lines.map((l, i) => `${i + 1}. ${l}`).join('\n'));
+      const blob = await zip.generateAsync({ type: 'blob' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `PILIHAN_ASLI_${p.client.replace(/[^a-zA-Z0-9]/g, '_')}.zip`;
+      a.click();
+      showToast(count > 0 ? `${count} file asli berhasil diunduh ke ZIP!` : 'Daftar pilihan & catatan berhasil diunduh di ZIP.', 'success');
+    }
+
+    // ==================== LIGHTBOX ====================
+    function openLightbox(idx) {
+      lbIndex = idx;
+      updateLightboxUI();
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+    function closeLightbox() { document.getElementById('lightboxModal').classList.add('hidden'); }
+    function navigateLightbox(dir) {
+      lbIndex = (lbIndex + dir + currentGalleryFiles.length) % currentGalleryFiles.length;
+      updateLightboxUI();
+    }
+    function updateLightboxUI() {
+      const f = currentGalleryFiles[lbIndex];
+      const isSel = (activeClientProject?.selectedIds || []).includes(f.name);
+      document.getElementById('lbImage').src = f.url;
+      document.getElementById('lbFilename').textContent = f.name;
+      document.getElementById('lbCounter').textContent = `${lbIndex + 1} / ${currentGalleryFiles.length}`;
+      document.getElementById('lbSelectBtn').textContent = isSel ? '✓ Dipilih' : '+ Pilih';
+    }
+    function toggleSelectFromLb() {
+      toggleClientSelect(currentGalleryFiles[lbIndex].name);
+      updateLightboxUI();
+    }
+    function promptPhotoNoteFromLb() {
+      promptPhotoNote(currentGalleryFiles[lbIndex].name);
+    }
+
+    let toastTimer;
+    function showToast(msg, type = 'info') {
+      const t = document.getElementById('toast');
+      const icon = document.getElementById('toastIcon');
+      document.getElementById('toastMessage').textContent = msg;
+      icon.className = 'w-4 h-4 shrink-0 ' + (type === 'success' ? 'text-success' : type === 'warning' ? 'text-warning' : 'text-accent');
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    // Auto-route jika URL berisi ?p= atau ?token=
+    (function init() {
+      subscribeRealtime();
+      fetchProjectsFromSupabase(false);
+      const params = new URLSearchParams(window.location.search);
+      const pRaw = params.get('p');
+      const tok = params.get('token');
+      if (pRaw) {
+        try {
+          const dec = JSON.parse(decodeURIComponent(escape(atob(pRaw))));
+          let ex = projects.find(x => x.token === dec.token);
+          if (!ex) {
+            ex = { ...dec, selectedIds: [], photoNotes: {}, status: 'PENDING' };
+            projects.unshift(ex);
+            saveProjects();
+          }
+          activeClientProject = ex;
+          openClientGallery(ex);
+          return;
+        } catch (e) {}
+      }
+      if (tok) {
+        const found = projects.find(x => x.token.toLowerCase() === tok.toLowerCase());
+        if (found) { activeClientProject = found; openClientGallery(found); return; }
+      }
+      lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
